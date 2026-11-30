@@ -114,7 +114,17 @@ Skill 里的脚本也能脱离 AI 单独用，适合你想自己掌控排版流�
 ### 第 1 步：建工程
 
 ```powershell
-pwsh scripts/new_project.ps1 -Target D:\thesis\my-paper
+# 完整毕设：封面 + 中英文摘要 + 目录 + 参考文献 + 附录 + 致谢 + 声明
+pwsh scripts/new_project.ps1 -Target D:\thesis\my-paper -Parts all
+
+# 课程/技术报告：只要封面 + 中文摘要 + 目录 + 参考文献
+pwsh scripts/new_project.ps1 -Target D:\thesis\my-paper -Parts cover,cnabstract,toc,refs
+
+# 只要正文与结论，不要任何前后置部分
+pwsh scripts/new_project.ps1 -Target D:\thesis\my-paper -Parts none
+
+# 查看全部可选部分名
+pwsh scripts/new_project.ps1 -ListParts
 ```
 
 参数：
@@ -122,8 +132,25 @@ pwsh scripts/new_project.ps1 -Target D:\thesis\my-paper
 | 参数 | 默认 | 说明 |
 |---|---|---|
 | `-Target` | 必填 | 论文工程目录，不存在会自动创建 |
+| `-Parts` | `all` | 要保留的部分，逗号分隔；`none` 全删，`all` 全留 |
 | `-Job` | `main` | 主文件名，生成 `<Job>.tex` |
+| `-ListParts` | — | 列出可选部分名后退出，不需要 `-Target` |
 | `-Force` | 关 | 目标目录已有 `.tex` 时强制覆盖 |
+
+可选部分：
+
+| 部分名 | 内容 | 课程报告 |
+|---|---|---|
+| `cover` | 封面 | 常要 |
+| `cnabstract` | 中文摘要+关键词 | 常要 |
+| `enabstract` | 英文摘要+Keywords | 常删 |
+| `toc` | 目录 | 篇幅短可删 |
+| `refs` | 参考文献 | 常要 |
+| `appendix` | 附录 | 常删 |
+| `acknowledgement` | 致谢 | 常删 |
+| `declaration` | 原创性声明与使用授权书 | 常删 |
+
+未选中的部分会被整段删除，`%%PART:` 标记也会一并清理，交付的 `.tex` 里看不到任何残留。
 
 生成三个文件：
 
@@ -133,6 +160,8 @@ my-paper/
 ├── hithesis.sty    ← 版式实现，勿改
 └── refs.bib        ← 参考文献库
 ```
+
+> **注意**：如果删掉了 `refs`，正文里原有的 `\upcite{…}` 会报 "Citation undefined"。一并删掉这些引用，或保留 `refs`。
 
 ### 第 2 步：填内容
 
@@ -179,6 +208,10 @@ Overfull : 2
 ```
 
 **验收标准：错误 0、缺字 0。** Overfull 尽量为 0（脚本会指出是哪个 `\hbox`）。
+
+### 交付形式
+
+让 AI 帮你排版时，它会先问你两件事：要包含哪些部分（多选）、以及交付物要 `.tex`、`.pdf` 还是两者都要。自己用脚本时由你直接决定：要 PDF 就正常编译；只要 `.tex` 源文件时，同样建议先编译一遍确认源码无误，再把 `main.tex`、`hithesis.sty`、`refs.bib` 交给对方。
 
 ### 第 4 步：版面核验（可选）
 
