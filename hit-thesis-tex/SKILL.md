@@ -68,7 +68,7 @@ user-invocable: true
    - 用户给 Markdown/Word 稿：`#` → `\chapter`，`##` → `\section`，`###` → `\subsection`，`####` → `\subsubsection`；段落合并为自然段，不要保留硬换行。
    - 用户只给题目或大纲：用模板骨架起稿，缺内容处写占位文字并明确告诉用户哪些待补。
    - **删了 `cover` 时**：`\begin{titlepage}` 整段已被移除，`\thesistitlecn` 等宏仍保留在导言区（无害），不用管。
-   - **删了 `refs` 时**：正文里已有的 `\upcite{…}` 会导致"引用不存在"的警告。要么一并把正文中的 `\upcite` 删掉，要么保留 `refs`。
+   - **删了 `refs` 时**：正文里的 `\upcite{…}` 仍会正常渲染成 `[1]` 这样的上标编号，编译不报错。区别只是**不再输出参考文献列表页**，读者看不到编号对应的条目。所以要提醒用户：要么保留 `refs`，要么把正文里的 `\upcite` 一并去掉。
 
 5. **编译**：`pwsh scripts/build.ps1 -Dir <目录> -Job main`（首次可加 `-Clean`）。
    验收硬指标：**错误 0、缺字警告 0、Overfull 尽量 0**，并生成 `main.pdf`。
@@ -126,7 +126,7 @@ user-invocable: true
 | 表格超宽 | 缩列文字、`\zihao{5}` 已设，必要时改 `tabularx` 或缩小 `\tabcolsep`；`build.ps1` 报 Overfull 会指出行号 |
 | 目标机器没有 SimSun/SimHei | 把 `\documentclass` 的 `fontset=windows` 改成 `fontset=fandol`（字形不同但可编译），并告知用户 |
 | 目录页码/条目不对 | 再跑一遍 `build.ps1`（目录需要三遍）；新增章后必须重编译 |
-| 删了 `refs` 后警告 "Citation undefined" | 正文里还有 `\upcite{…}`。删掉这些引用，或保留 `refs` |
+| 删了 `refs` 后看不到文献列表 | 这是预期行为：`\upcite` 仍渲染成 `[1]`，但不输出参考文献页。要么保留 `refs`，要么把正文里的 `\upcite` 一并删掉 |
 | `-Parts` 报"未知部分名" | 名字拼错。可用名：`cover` `cnabstract` `enabstract` `toc` `refs` `appendix` `acknowledgement` `declaration`，或 `all` / `none` |
 | 交付的 `.tex` 里能看到 `%%PART:` | 用了手工复制方式建工程。手工删掉这些成对标记包裹的段落时，标记本身也要删 |
 
