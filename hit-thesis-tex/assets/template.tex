@@ -1,0 +1,239 @@
+%=====================================================================
+% 哈尔滨工业大学本科毕业论文（设计）
+% 使用说明：保留导言区与 \include 结构，把正文替换为自己的内容；
+%           编译方式见 skill 内 scripts/build.ps1（xelatex -> biber -> xelatex x2）
+%=====================================================================
+\documentclass[UTF8,12pt,a4paper,fontset=windows,oneside]{ctexbook}
+
+\usepackage{hithesis}          % 版式：页面、字号、标题、图表、参考文献
+
+\addbibresource{refs.bib}      % 参考文献库
+
+%--------------------------------------------------------------------
+% 论文信息（封面、页眉使用）
+%--------------------------------------------------------------------
+\newcommand\thesistitlecn{基于××技术的××系统设计与实现}
+\newcommand\thesistitleen{Design and Implementation of ×× System Based on ×× Technology}
+\newcommand\thesisauthor{×××}
+\newcommand\thesisschool{××学院}
+\newcommand\thesismajor{××专业}
+\newcommand\thesisclass{×××××××}
+\newcommand\thesisadvisor{××× 教授}
+\newcommand\thesisdate{二〇二六年六月}
+
+\hitheadtitle{哈尔滨工业大学本科毕业论文（设计）}
+
+\begin{document}
+
+%=====================================================================
+% 封面
+%=====================================================================
+\begin{titlepage}
+  \centering
+  \vspace*{1.5cm}
+
+  {\heiti\bfseries\fontsize{26pt}{34pt}\selectfont 哈尔滨工业大学\par}
+  \vspace{0.6cm}
+  {\heiti\bfseries\fontsize{26pt}{34pt}\selectfont 本科毕业论文（设计）\par}
+  \vspace{2.2cm}
+
+  {\heiti\bfseries\fontsize{24pt}{32pt}\selectfont \thesistitlecn\par}
+  \vspace{1cm}
+
+  {\bfseries\fontsize{18pt}{26pt}\selectfont \thesistitleen\par}
+  \vspace{3cm}
+
+  {\songti\fontsize{14pt}{24pt}\selectfont
+  \begin{tabular}{r@{\hspace{0.5em}}l}
+    \makebox[4\ccwd][s]{学院}： & \thesisschool \\[6pt]
+    \makebox[4\ccwd][s]{专业}： & \thesismajor \\[6pt]
+    \makebox[4\ccwd][s]{班级}： & \thesisclass \\[6pt]
+    \makebox[4\ccwd][s]{作者}： & \thesisauthor \\[6pt]
+    \makebox[4\ccwd][s]{指导教师}： & \thesisadvisor \\[6pt]
+  \end{tabular}\par}
+
+  \vfill
+  {\songti\fontsize{14pt}{24pt}\selectfont \thesisdate\par}
+  \vspace{1cm}
+\end{titlepage}
+
+%=====================================================================
+% 中文摘要
+%=====================================================================
+\begin{cnabstract}
+  摘要正文用宋体小4号，首行缩进2字符，行距固定20磅。这里写研究背景、方法、主要结果与结论，
+  一般300～500字。引用文献用上标编号，如文献\upcite{ref1}所述。
+
+  第二段继续写摘要内容，说明本文的主要贡献与创新点。
+
+  \cnkeywords{××系统；××算法；有限元分析；优化设计}
+\end{cnabstract}
+
+%=====================================================================
+% 英文摘要
+%=====================================================================
+\begin{enabstract}
+  The abstract text is set in Times New Roman 12\,pt with a first-line indent of 2 characters
+  and a fixed line spacing of 20\,pt. State the background, method, main results and conclusion
+  here. Citations appear as superscript numbers\upcite{ref1}.
+
+  A second paragraph continues the abstract.
+
+  \enkeywords{×× system; ×× algorithm; finite element analysis; design optimization}
+\end{enabstract}
+
+%=====================================================================
+% 目录
+%=====================================================================
+\tableofcontents
+\clearpage
+
+%=====================================================================
+% 正文
+%=====================================================================
+\chapter{绪论}
+\label{chap:intro}
+
+\section{研究背景与意义}
+\label{sec:background}
+
+正文宋体小4号，西文Times New Roman，首行缩进2字符。这里是章节导入文字，说明本章要解决的问题。
+引用文献的编号在文中按出现顺序编排\upcite{ref1,ref2}。
+
+\begin{hitfigure}
+  \fbox{\rule{0pt}{4cm}\rule{8cm}{0pt}}
+  \caption{系统总体结构示意图}
+  \label{fig:framework}
+\end{hitfigure}
+
+如图\ref{fig:framework}所示，系统由三个模块组成。
+
+\subsection{国内外研究现状}
+\label{subsec:related}
+
+\subsubsection{国外研究现状}
+\label{subsubsec:abroad}
+
+四级标题（款标题）用小4号黑体加粗，顶格。
+
+\subsubsection{国内研究现状}
+\label{subsubsec:domestic}
+
+内容略。
+
+\section{本文主要工作}
+\label{sec:work}
+
+本文的主要工作包括：
+
+\begin{enumerate}
+  \item 建立××模型；
+  \item 提出××算法；
+  \item 完成××验证。
+\end{enumerate}
+
+\chapter{××系统的建模与分析}
+\label{chap:model}
+
+\section{数学模型}
+
+公式居中，编号右对齐，编号格式为 (章号-序号)，变量符号用斜体，矩阵向量用粗斜体：
+
+\begin{equation}
+  \bm{F} = m\frac{\mathrm{d}^{2}\bm{x}}{\mathrm{d}t^{2}} + c\frac{\mathrm{d}\bm{x}}{\mathrm{d}t} + k\bm{x},
+  \label{eq:motion}
+\end{equation}
+
+如式\eqref{eq:motion}所示，系统响应由质量、阻尼与刚度共同决定。
+
+\section{参数与结果分析}
+
+表题在表格上方，采用三线表，表内文字5号宋体，编号格式为 表章号-序号：
+
+\begin{hittable}{××系统主要参数}
+  \label{tab:params}
+  \begin{tabular}{lccc}
+    \toprule
+    参数 & 符号 & 取值 & 单位 \\
+    \midrule
+    质量     & $m$ & 1.25 & kg \\
+    阻尼系数 & $c$ & 0.08 & N$\cdot$s/m \\
+    刚度     & $k$ & 320  & N/m \\
+    \bottomrule
+  \end{tabular}
+\end{hittable}
+
+如表\ref{tab:params}所示，参数取值满足设计要求。
+
+多子图用 (a)(b)(c) 标注：
+
+\begin{hitfigure}
+  \begin{subfigure}{0.46\textwidth}
+    \centering\fbox{\rule{0pt}{3cm}\rule{5.4cm}{0pt}}
+    \caption{仿真结果}
+    \label{fig:sub-a}
+  \end{subfigure}\hfill
+  \begin{subfigure}{0.46\textwidth}
+    \centering\fbox{\rule{0pt}{3cm}\rule{5.4cm}{0pt}}
+    \caption{试验结果}
+    \label{fig:sub-b}
+  \end{subfigure}
+  \caption{仿真与试验结果对比}
+  \label{fig:compare}
+\end{hitfigure}
+
+如图\ref{fig:compare}(a)与(b)所示，两者吻合良好。
+
+\chapter{结论}
+\label{chap:conclusion}
+
+本文完成了××系统的建模、分析与验证，主要结论如下：
+
+\begin{enumerate}
+  \item 结论一；
+  \item 结论二。
+\end{enumerate}
+
+%=====================================================================
+% 参考文献
+%=====================================================================
+\printbibliography
+
+%=====================================================================
+% 附录
+%=====================================================================
+\appendix
+\chapter{补充数据}
+\label{app:data}
+
+附录内容按章编号，如式\eqref{eq:appdemo}：
+
+\begin{equation}
+  y = ax + b
+  \label{eq:appdemo}
+\end{equation}
+
+%=====================================================================
+% 致谢
+%=====================================================================
+\chapter*{致\quad 谢}
+\addcontentsline{toc}{chapter}{致谢}
+
+致谢正文宋体小4号。
+
+%=====================================================================
+% 原创性声明与使用授权书
+%=====================================================================
+\chapter*{原创性声明与使用授权书}
+\addcontentsline{toc}{chapter}{原创性声明与使用授权书}
+
+本人郑重声明：所呈交的毕业论文（设计）是本人在指导教师的指导下独立完成的研究成果。
+除文中已经注明引用的内容外，本论文不包含任何其他个人或集体已经发表或撰写过的研究成果。
+
+\vspace{3em}
+\noindent 作者签名：\hspace{6em}日期：\hspace{4em}年\hspace{2em}月\hspace{2em}日
+
+\vspace{3em}
+\noindent 指导教师签名：\hspace{5em}日期：\hspace{4em}年\hspace{2em}月\hspace{2em}日
+
+\end{document}

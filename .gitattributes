@@ -1,0 +1,9 @@
+# PowerShell 脚本在 Windows 上需保持 CRLF，避免检出后语法异常
+*.ps1 text eol=crlf
+
+# LaTeX / Python / Markdown 统一 LF
+*.sty  text eol=lf
+*.tex  text eol=lf
+*.bib  text eol=lf
+*.py   text eol=lf
+*.md   text eol=lf

@@ -1,0 +1,233 @@
+%% hithesis.sty -- 哈尔滨工业大学本科毕业论文（设计）LaTeX 版式
+%% 依据《哈尔滨工业大学本科毕业论文（设计）书写格式规范》实现，可独立于主文件维护。
+%% 使用：\documentclass[UTF8,12pt,a4paper,fontset=windows]{ctexbook} + \usepackage{hithesis}
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{hithesis}[2026/05/14 v1.0 HIT undergraduate thesis format]
+\makeatletter
+
+\RequirePackage{iftex}
+\RequireXeTeX
+
+%%======================================================================
+%% 一、页面设置：A4，上下 2.54cm，左右 3.17cm
+%%======================================================================
+\RequirePackage{geometry}
+\geometry{
+  paperwidth  = 210mm,
+  paperheight = 297mm,
+  top         = 2.54cm,
+  bottom      = 2.54cm,
+  left        = 3.17cm,
+  right       = 3.17cm,
+  headheight  = 15pt,
+  headsep     = 10pt,
+  footskip    = 15pt,
+}
+
+%%======================================================================
+%% 二、字体字号：正文宋体小4号(12pt)，西文 Times New Roman
+%%======================================================================
+\providecommand{\songti}{\CJKfamily{zhsong}}
+\providecommand{\heiti}{\CJKfamily{zhhei}}
+\providecommand{\kaishu}{\CJKfamily{zhkai}}
+\providecommand{\fangsong}{\CJKfamily{zhfs}}
+
+%% 固定行距 20 磅：把 \normalsize 的基线距锁定为 20pt（12pt 字号）
+\renewcommand\normalsize{\@setfontsize\normalsize{12pt}{20pt}}
+\normalsize
+
+%% 西文 Times New Roman；数学用配套的 TeX Gyre Termes Math（与 Times 字面一致）
+\RequirePackage{unicode-math}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setmonofont{Consolas}[Scale=0.9]
+\setmathfont{TeX Gyre Termes Math}
+%% unicode-math 下 \bm 不可用，用 \symbfit 实现粗斜体向量
+\providecommand{\bm}[1]{\symbfit{#1}}
+
+%% 关闭中西文自动间距（xeCJK ecglue），保证"第1章""表1-1""图1-1"紧排，与 Word 版式一致
+\CJKsetecglue{}
+
+\RequirePackage{amsmath}
+\RequirePackage{graphicx}
+\RequirePackage{booktabs}
+\RequirePackage{array}
+\RequirePackage{tabularx}
+
+%%======================================================================
+%% 三、各级标题
+%%   章：第1章   小2号(18pt) 黑体 加粗 居中
+%%   节：1.1     3号(16pt)  黑体 加粗 顶格
+%%   条：1.1.1   4号(14pt)  黑体 加粗 顶格
+%%   款：1.1.1.1 小4号(12pt) 黑体 加粗 顶格
+%%======================================================================
+\setcounter{secnumdepth}{3}   % 编到 1.1.1.1
+\setcounter{tocdepth}{2}
+
+\renewcommand{\thechapter}{\arabic{chapter}}
+\renewcommand{\thesection}{\thechapter.\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection}}
+
+\newcommand\hit@titlefont{\heiti\bfseries}
+\newcommand\hit@hspace{\hspace{0.5em}}   % 编号与标题之间空 1 格
+
+\ctexset{
+  chapter = {
+    name        = {第, 章},
+    number      = \arabic{chapter},
+    format      = {\centering\hit@titlefont\fontsize{18pt}{26pt}\selectfont},
+    aftername   = \hit@hspace,
+    beforeskip  = 8pt,
+    afterskip   = 18pt,
+    fixskip     = false,
+    pagestyle   = hitmain,
+  },
+  section = {
+    format      = {\hit@titlefont\fontsize{16pt}{22pt}\selectfont},
+    aftername   = \hit@hspace,
+    indent      = 0pt,
+    beforeskip  = 12pt,
+    afterskip   = 8pt,
+  },
+  subsection = {
+    format      = {\hit@titlefont\fontsize{14pt}{20pt}\selectfont},
+    aftername   = \hit@hspace,
+    indent      = 0pt,
+    beforeskip  = 10pt,
+    afterskip   = 6pt,
+  },
+  subsubsection = {
+    format      = {\hit@titlefont\fontsize{12pt}{20pt}\selectfont},
+    aftername   = \hit@hspace,
+    indent      = 0pt,
+    beforeskip  = 8pt,
+    afterskip   = 4pt,
+  },
+  contentsname = {目\quad 录},
+}
+
+%%======================================================================
+%% 四、图表：三线表；表题在上、图题在下；5号(10.5pt) 黑体
+%%======================================================================
+\RequirePackage{caption}
+\RequirePackage{subcaption}
+
+\DeclareCaptionFont{hitcap}{\heiti\bfseries\fontsize{10.5pt}{16pt}\selectfont}
+\DeclareCaptionFont{hitsub}{\heiti\fontsize{10pt}{14pt}\selectfont}
+
+\captionsetup{
+  font            = hitcap,
+  labelsep        = space,
+  justification   = centering,
+  singlelinecheck = true,
+  skip            = 4pt,
+}
+\captionsetup[table]{position=top, skip=4pt}
+\captionsetup[figure]{position=bottom, skip=4pt}
+\captionsetup[sub]{font=hitsub, labelformat=parens}
+
+\renewcommand{\thefigure}{\thechapter-\arabic{figure}}
+\renewcommand{\thetable}{\thechapter-\arabic{table}}
+\renewcommand{\theequation}{\thechapter-\arabic{equation}}
+%% 子图编号 (a)(b)(c) 由 subcaption 的 labelformat=parens 生成，勿重复加括号
+
+%% 三线表线宽
+\setlength{\heavyrulewidth}{1.2pt}
+\setlength{\lightrulewidth}{0.6pt}
+\setlength{\cmidrulewidth}{0.4pt}
+
+%% 表格：表题在表格上方，表内 5 号宋体
+\newenvironment{hittable}[1]{%
+  \begin{table}[htbp]
+  \centering
+  \zihao{5}\songti
+  \caption{#1}%
+}{%
+  \end{table}%
+}
+%% 插图：图题在图下方（先 \includegraphics，再 \caption）
+\newenvironment{hitfigure}{%
+  \begin{figure}[htbp]
+  \centering
+}{\end{figure}}
+
+%%======================================================================
+%% 五、参考文献：GB/T 7714-2015，按正文出现顺序编号，5 号宋体
+%%======================================================================
+\RequirePackage[backend=biber,style=gb7714-2015,sorting=none]{biblatex}
+\renewcommand*{\bibfont}{\songti\fontsize{10.5pt}{16pt}\selectfont}
+\setlength{\bibitemsep}{2pt}
+\setlength{\bibhang}{2em}
+\defbibheading{bibliography}[参考文献]{%
+  \chapter*{参考文献}%
+  \addcontentsline{toc}{chapter}{参考文献}%
+  \markboth{参考文献}{参考文献}%
+}
+%% 上标引用：gb7714-2015 已提供 \upcite（上标形式），此处不再重复定义。
+%% 若改用其他 style，可自行 \renewrobustcmd{\upcite}[1]{\mkbibsuperscript{\cite{#1}}}
+
+%%======================================================================
+%% 六、页眉页脚：页眉宋体小5号(9pt)，页码居中阿拉伯数字
+%%======================================================================
+\RequirePackage{fancyhdr}
+\newcommand\hit@headtext{哈尔滨工业大学本科毕业论文（设计）}
+\newcommand\hitheadtitle[1]{\renewcommand\hit@headtext{#1}}
+
+\fancypagestyle{hitmain}{%
+  \fancyhf{}%
+  \fancyhead[C]{\songti\fontsize{9pt}{12pt}\selectfont\hit@headtext}%
+  \fancyfoot[C]{\songti\fontsize{10.5pt}{12pt}\selectfont\thepage}%
+  \renewcommand{\headrulewidth}{0.4pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\songti\fontsize{10.5pt}{12pt}\selectfont\thepage}%
+  \renewcommand{\headrulewidth}{0.4pt}%
+}
+\pagestyle{hitmain}
+
+%%======================================================================
+%% 七、杂项
+%%======================================================================
+%% 目录：章级条目加虚线引导符（Word 版式习惯）
+\renewcommand*\l@chapter[2]{%
+  \ifnum \c@tocdepth >\m@ne
+    \addpenalty{-\@highpenalty}%
+    \vskip 0.8em \@plus 0.2em \@minus 0.2em
+    \setlength\@tempdima{0pt}%
+    \begingroup
+      \parindent \z@ \rightskip \@pnumwidth
+      \parfillskip -\@pnumwidth
+      \leavevmode \heiti
+      #1\nobreak
+      \leaders\hbox{$\m@th\mkern \@dotsep mu\hbox{.}\mkern \@dotsep mu$}\hfill
+      \nobreak\hb@xt@\@pnumwidth{\hss #2}\par
+      \penalty\@highpenalty
+    \endgroup
+  \fi}
+
+\RequirePackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\setlength{\parindent}{2em}          % 首行缩进 2 字符
+\setlength{\parskip}{0pt}
+\linespread{1}
+
+%% 中文摘要/英文摘要环境
+\newcommand\hit@abstractname{摘\quad 要}
+\newcommand\hit@keywordsname{关键词}
+\newenvironment{cnabstract}{%
+  \chapter*{\hit@abstractname}%
+  \addcontentsline{toc}{chapter}{\hit@abstractname}%
+  \markboth{\hit@abstractname}{\hit@abstractname}%
+}{\par}
+\newenvironment{enabstract}{%
+  \chapter*{ABSTRACT}%
+  \addcontentsline{toc}{chapter}{ABSTRACT}%
+  \markboth{ABSTRACT}{ABSTRACT}%
+}{\par}
+\newcommand\cnkeywords[1]{\par\vspace{1em}\noindent{\heiti\zihao{-4}关键词：}#1}
+\newcommand\enkeywords[1]{\par\vspace{1em}\noindent{\bfseries Key words: }#1}
+
+\makeatother
+\endinput
