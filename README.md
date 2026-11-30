@@ -6,6 +6,21 @@
 
 ---
 
+> ## ⚡ 最简安装方式
+>
+> **不用看后面的部署步骤。** 直接把本仓库地址复制给你的 AI Agent，并告诉它：
+>
+> > **帮我安装此 skill**
+>
+> ```
+> https://github.com/HaoChenXX/HIT-thesis-tex.git
+> ```
+>
+> Agent 会自行克隆仓库、把 `hit-thesis-tex` 目录放进 skills 目录并完成部署。
+> 只有想搞清楚装到哪了、或手动控制流程时，再看下面第二、三节。
+
+---
+
 ## 一、环境准备
 
 ### 1. 安装 TeX 发行版
@@ -56,6 +71,8 @@ winget install Microsoft.PowerShell
 ## 二、部署这个 Skill
 
 Skill 是给 AI 助手（Claude Code、DeepSeek Harness 等支持 skills 的工具）读取的指令包。**整个目录放进 skills 目录即可**，无需编译、无需安装依赖。
+
+> **最省事的方式**：把仓库地址发给你的 Agent，让它「帮我安装此 skill」即可，不用自己敲命令。下面两种方式供需要手动控制的人使用。
 
 ### 方式 A：命令行拷贝
 
