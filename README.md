@@ -6,18 +6,15 @@
 
 ---
 
-> ## ⚡ 最简安装方式
->
-> **不用看后面的部署步骤。** 直接把本仓库地址复制给你的 AI Agent，并告诉它：
->
-> > **帮我安装此 skill**
->
-> ```
-> https://github.com/HaoChenXX/HIT-thesis-tex.git
-> ```
->
-> Agent 会自行克隆仓库、把 `hit-thesis-tex` 目录放进 skills 目录并完成部署。
-> 只有想搞清楚装到哪了、或手动控制流程时，再看下面第二、三节。
+## ⚡ 最快安装：把仓库地址发给你的 AI
+
+复制下面的地址发给 AI Agent，再说一句「**帮我安装此 skill**」，它就会克隆仓库、把 `hit-thesis-tex` 放进 skills 目录并完成部署。
+
+```
+https://github.com/HaoChenXX/HIT-thesis-tex.git
+```
+
+一句话就装完了，**后面的部署步骤可以完全跳过**。只有你想搞清楚文件装到哪了、或要手动控制流程时，才需要往下看。
 
 ---
 
